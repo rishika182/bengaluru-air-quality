@@ -60,16 +60,17 @@ def train_and_forecast(daily):
     # test on the most recent 20% of dates
     cut = known["date"].quantile(0.8)
     train, test = known[known["date"] <= cut], known[known["date"] > cut]
-    model = RandomForestRegressor(n_estimators=200, min_samples_leaf=3, random_state=42)
-    model.fit(train[FEATURES], train["target"])
+    model = RandomForestRegressor(n_estimators=200, max_depth=3, min_samples_leaf=10, random_state=42)
+    model.fit(train[FEATURES], train["target"] - train["pm2_5"])
+    predicted = test["pm2_5"] + model.predict(test[FEATURES])
     scores = pd.DataFrame([{
-        "model_error": mean_absolute_error(test["target"], model.predict(test[FEATURES])),
+        "model_error": mean_absolute_error(test["target"], predicted),
         "baseline_error": mean_absolute_error(test["target"], test["pm2_5"]),
     }])
 
-    model.fit(known[FEATURES], known["target"])
+    model.fit(known[FEATURES], known["target"] - known["pm2_5"])
     latest = d.groupby("area").tail(1).copy()
-    latest["predicted_pm2_5"] = model.predict(latest[FEATURES]).round(1)
+    latest["predicted_pm2_5"] = (latest["pm2_5"] + model.predict(latest[FEATURES])).round(1)
     latest["for_date"] = latest["date"] + pd.Timedelta(days=1)
     return latest[["area", "for_date", "predicted_pm2_5"]], scores.round(2)
 
