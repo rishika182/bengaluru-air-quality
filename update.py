@@ -82,3 +82,5 @@ if __name__ == "__main__":
     forecast.to_csv("forecast.csv", index=False)
     scores.to_csv("scores.csv", index=False)
     print(forecast, scores, sep="\n")
+
+    pd.read_sql("SELECT * FROM readings", con).to_csv("readings.csv", index=False)
