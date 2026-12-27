@@ -1,21 +1,18 @@
 # Bengaluru Air Quality Tracker and Forecaster
 
-Collects PM2.5 and PM10 estimates for Bengaluru areas daily, stores them in SQLite,
-and predicts next-day PM2.5.
+Collects PM2.5 and PM10 estimates for four Bengaluru areas daily, stores them in SQLite and predicts next-day PM2.5.
 
-**Stack:** Python, SQL (SQLite), pandas, scikit-learn, Streamlit, GitHub Actions
+**Live app:** https://bengaluru-air-quality-gckappppgu9km9uhkelrr4sp.streamlit.app
 
-**Live app:** add link
+**Stack:** Python, SQL, pandas, scikit-learn, Streamlit, GitHub Actions, Power BI
 
-## Run locally
-    pip install -r requirements.txt
-    python update.py
-    streamlit run app.py
+![Dashboard](dashboard.png)
 
 ## Findings
-Add 3 findings from your own dashboard, plus model error vs baseline.
+- PM2.5 peaks around 7 AM and is lowest around 2-3 PM.
+- Banashankari, Electronic City and Whitefield show the same average, likely because the model grid is coarse. Hebbal is slightly lower.
+- Model error: MODEL_ERROR vs "same as today" baseline: BASELINE_ERROR (µg/m³).
 
 ## Limitations
 - Data is modelled (Open-Meteo / CAMS), not measured by ground sensors.
-- Nearby areas can share a model grid cell and show near-identical values.
-- About 3 months of history to start, so no seasonal conclusions yet.
+- Only about 3 months of history, so no seasonal conclusions.
